@@ -147,6 +147,15 @@ footer.site .wrap { display: grid; grid-template-columns: 1fr auto; align-items:
 .project .fig img { width: 100%; }
 .project ul { padding-left: 1.2em; margin: 0 0 1em; }
 .project li { margin-bottom: .45em; }
+.project h3.sub {
+  font-family: var(--serif); font-weight: 400; color: var(--accent);
+  font-size: 1.3rem; margin: 34px 0 10px;
+}
+.project .lead { font-size: 1.08rem; font-style: italic; border-left: 3px solid var(--accent); padding: 2px 0 2px 16px; margin-bottom: 8px; }
+.gallery { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; margin-top: 30px; }
+.gallery figure { margin: 0; }
+.gallery figcaption { padding-top: 10px; font-size: .93rem; line-height: 1.6; color: var(--muted); text-align: center; }
+.details { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; align-items: start; }
 .tags { color: var(--muted); font-size: .9rem; }
 .tags b { color: var(--text); font-weight: 600; }
 
@@ -201,7 +210,7 @@ footer.site .wrap { display: grid; grid-template-columns: 1fr auto; align-items:
   .intro h1, .page-title { font-size: 2rem; }
   .intro p { font-size: 1.04rem; }
   .selected, .cards { grid-template-columns: 1fr; gap: 36px; }
-  .project .body { grid-template-columns: 1fr; gap: 20px; }
+  .project .body, .gallery, .details { grid-template-columns: 1fr; gap: 20px; }
   .project h2 { font-size: 1.5rem; }
   footer.site .wrap { grid-template-columns: 1fr; justify-items: center; }
   .touch { font-size: 1.35rem; }

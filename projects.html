@@ -7,8 +7,8 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Open+Sans:ital,wght@0,400;0,600;0,700;1,400&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
   <link rel="icon" href="photo.jpg">
-  <link rel="stylesheet" href="style.css?v=4">
-  <script src="site.js?v=4" defer></script>
+  <link rel="stylesheet" href="style.css?v=5">
+  <script src="site.js?v=5" defer></script>
   <title>Projects – Dhruvil Katharotiya</title>
   <meta name="description" content="Research and software projects by Dhruvil Katharotiya.">
 </head>
@@ -49,14 +49,49 @@
 
     <article class="project" id="thesis">
       <h2>Grasp-Aware Path Planning and Motion Execution for Collaborative Robots</h2>
-      <p class="meta">Master's Thesis · Technische Hochschule Ingolstadt · ongoing</p>
+      <p class="meta">Master's Thesis · Technische Hochschule Ingolstadt · Nov 2026 – May 2027 · ongoing</p>
       <div class="body">
-        <div class="fig"><img src="img/thesis.svg" alt="Robot arm grasping an object and following a planned path"></div>
+        <div class="fig"><img src="img/thesis.svg" alt="Seven-joint KUKA LBR iiwa arm grasping an object, with a collision-free path over an obstacle to the place location"></div>
         <div>
-          <!-- TODO: replace with your own 2–3 sentences when you're happy to share details -->
-          <p>A grasp that looks good on its own is useless if the robot cannot then move the object along a collision-free path. Choosing the grasp first and planning the motion afterwards often fails for exactly this reason.</p>
-          <p>My thesis plans grasp and motion together: it generates grasp candidates, filters them by object and gripper constraints, plans a full motion for each remaining candidate, ranks the grasp–path pairs, executes the best one and falls back to the next if needed. The approach is robot-independent; a KUKA LBR iiwa 7-DoF collaborative arm serves as the case study.</p>
+          <p>A grasp that looks good on its own is useless if the robot cannot then move the object along a collision-free path. Choosing the grasp first and planning the motion afterwards often fails for exactly this reason: the "best" grasp may be unreachable, close to a singular configuration, or blocked on the final approach.</p>
+          <p>My thesis plans grasp and motion together. Instead of picking one grasp and hoping a path exists, it evaluates complete <em>grasp–path pairs</em> and executes the one that is both a good grasp and a good motion.</p>
           <p class="tags"><b>Topics:</b> grasp planning · motion planning · motion execution · collaborative robots · KUKA LBR iiwa</p>
+        </div>
+      </div>
+
+      <h3 class="sub">Research question</h3>
+      <p class="lead">How can object-dependent grasp candidates and motion-planning feedback be combined to select and execute a safe, feasible and efficient grasp-and-transport motion on a collaborative robot?</p>
+
+      <div class="gallery">
+        <figure>
+          <div class="fig"><img src="img/thesis-pipeline.svg" alt="Six-step method: object and scene, grasp candidates, filter, plan a motion per candidate, rank pairs, execute best with fallback"></div>
+          <figcaption>The method: every remaining grasp gets a full motion plan, and the pairs are ranked before anything moves.</figcaption>
+        </figure>
+        <figure>
+          <div class="fig"><img src="img/thesis-compare.svg" alt="Grasp-first chooses a top grasp blocked by a shelf; grasp-aware chooses a side grasp with a clear path"></div>
+          <figcaption>Why it matters: the highest-scoring grasp alone can be blocked, while a slightly different grasp has a clear path.</figcaption>
+        </figure>
+      </div>
+
+      <div class="details">
+        <div>
+          <h3 class="sub">How it works</h3>
+          <ul>
+            <li><b>Grasp candidates</b> are generated from the object's shape, pose, accessible surfaces and centre of gravity (top, side and angled grasps).</li>
+            <li><b>Filtering</b> removes candidates that violate object or gripper limits before any expensive planning.</li>
+            <li><b>Motion planning</b> computes a collision-free path for each remaining candidate, with Cartesian approach and retreat.</li>
+            <li><b>Ranking</b> scores each grasp–path pair on grasp quality, manipulability, clearance, path length and smoothness.</li>
+            <li><b>Execution</b> sends the best pair to the robot as standard motion commands; if it fails, the next pair is tried.</li>
+          </ul>
+        </div>
+        <div>
+          <h3 class="sub">Evaluation</h3>
+          <ul>
+            <li>Compared against two simpler strategies: <b>grasp-first</b> (best grasp, then plan) and <b>first-feasible</b> (take the first grasp that has any path).</li>
+            <li>Measured by planning success, task completion, planning time and path quality.</li>
+            <li>Validated in simulation first, then on a KUKA LBR iiwa 7-DoF arm in the lab. The approach itself is robot-independent.</li>
+          </ul>
+          <p class="tags"><b>Tools:</b> Python · MoveIt · OMPL · simulation · KUKA LBR iiwa</p>
         </div>
       </div>
     </article>
