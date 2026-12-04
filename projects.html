@@ -22,7 +22,7 @@
         <div class="dd active" data-page="projects">
           <button aria-expanded="false" aria-haspopup="true">Projects <svg class="chev" viewBox="0 0 24 24"><path d="M7 10l5 5 5-5z"/></svg></button>
           <div class="dd-menu">
-            <a href="projects.html#thesis">Task-aware Grasp Selection for KUKA iiwa (Thesis)</a>
+            <a href="projects.html#thesis">Grasp-Aware Path Planning for Cobots (Thesis)</a>
             <a href="projects.html#evasive">Evasive Maneuvers for Automated Vehicles</a>
             <a href="projects.html#qlearning">Q-Learning Agent in a Custom GridWorld</a>
             <a href="projects.html#eco-driving">Eco-Driving at Signalized Intersections</a>
@@ -40,7 +40,7 @@
     <p class="page-sub">Research and engineering work from my Master's at THI, plus personal projects.</p>
 
     <section class="cards">
-      <a href="#thesis"><div class="fig"><img src="img/thesis.svg" alt=""></div><span>Task-aware Grasp Selection &amp; Path Planning (Thesis)</span></a>
+      <a href="#thesis"><div class="fig"><img src="img/thesis.svg" alt=""></div><span>Grasp-Aware Path Planning &amp; Motion Execution (Thesis)</span></a>
       <a href="#evasive"><div class="fig"><img src="img/evasive.svg" alt=""></div><span>Evasive Maneuvers for Automated Vehicles</span></a>
       <a href="#qlearning"><div class="fig"><img src="img/qlearning.png" alt=""></div><span>Q-Learning in a Custom GridWorld</span></a>
       <a href="#eco-driving"><div class="fig"><img src="img/eco.svg" alt=""></div><span>Eco-Driving at Signalized Intersections</span></a>
@@ -48,15 +48,15 @@
     </section>
 
     <article class="project" id="thesis">
-      <h2>Task-aware Grasp Selection and Path Planning for KUKA LBR iiwa Cobots</h2>
+      <h2>Grasp-Aware Path Planning and Motion Execution for Collaborative Robots</h2>
       <p class="meta">Master's Thesis · Technische Hochschule Ingolstadt · ongoing</p>
       <div class="body">
         <div class="fig"><img src="img/thesis.svg" alt="Robot arm grasping an object and following a planned path"></div>
         <div>
           <!-- TODO: replace with your own 2–3 sentences when you're happy to share details -->
-          <p>A robot should grasp an object in a way that fits what it has to do next. A mug picked up to be poured needs a different grasp than one picked up to be stacked.</p>
-          <p>My thesis studies how to choose grasps with the downstream task in mind and how to plan collision-free motions for the KUKA LBR iiwa 7-DoF collaborative arm.</p>
-          <p class="tags"><b>Topics:</b> robot manipulation · grasp planning · motion planning · KUKA LBR iiwa</p>
+          <p>A grasp that looks good on its own is useless if the robot cannot then move the object along a collision-free path. Choosing the grasp first and planning the motion afterwards often fails for exactly this reason.</p>
+          <p>My thesis plans grasp and motion together: it generates grasp candidates, filters them by object and gripper constraints, plans a full motion for each remaining candidate, ranks the grasp–path pairs, executes the best one and falls back to the next if needed. The approach is robot-independent; a KUKA LBR iiwa 7-DoF collaborative arm serves as the case study.</p>
+          <p class="tags"><b>Topics:</b> grasp planning · motion planning · motion execution · collaborative robots · KUKA LBR iiwa</p>
         </div>
       </div>
     </article>
